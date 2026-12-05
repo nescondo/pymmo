@@ -12,16 +12,45 @@ class Statistics:
         wisdom (int): object wisdom
         charisma (int): object wisdom
     """
+    def __init__(self, hp=100, mana=100, defense=5, strength=5, dexterity=5, intelligence=5, vitality=5, wisdom=5, charisma=5):
+        self.hp = hp
+        self.mana = mana
+        self.defense = defense
+        self.strength = strength
+        self.dexterity = dexterity
+        self.intelligence = intelligence
+        self.vitality = vitality
+        self.wisdom = wisdom
+        self.charisma = charisma
+
+
+class Vocation:
+    """Represents a vocation object.
+    
+    Attributes:
+        vocations (dict): dictionary of plain data statistics for each vocation.
+    """
+
     def __init__(self):
-        self.hp = 100
-        self.mana = 100
-        self.defense = 5
-        self.strength = 5
-        self.dexterity = 5
-        self.intelligence = 5
-        self.vitality = 5
-        self.wisdom = 5
-        self.charisma = 5
+        self.vocations = {
+            "warrior": {
+                "hp": 150,
+                "mana": 50,
+                "defense": 10,
+                "strength": 10,
+            },
+            "mage": {
+                "mana": 150,
+                "intelligence": 10,
+                "wisdom": 10,
+            },
+            "rogue": {
+                "hp": 75,
+                "dexterity": 10,
+                "charisma": 10
+            }
+        }
+
 
 class Inventory:
     """Represents an inventory object.
@@ -66,6 +95,7 @@ class Inventory:
         else:
             print("Item does not exist within inventory.")
 
+
 class Character:
     """Represents a character object.
     
@@ -77,10 +107,24 @@ class Character:
         curHP (int): current character HP
         curMana (int): current character mana
     """
-    def __init__(self, name: str, location: int, inventory: Inventory | None = None, statistics: Statistics | None = None) -> None:
-        self.name = name # character name
+    def __init__(self, name: str, location: int, vocation: Vocation, inventory: Inventory | None = None, statistics: Statistics | None = None):
+        self.name = name
         self.location = location # room id
+        self.vocation = vocation
         self.curHP = 100
         self.curMana = 100
         self.inventory = Inventory()
         self.stats = Statistics()
+
+
+class Player:
+    """Represents a player object.
+        
+    Attributes:
+        character (Character): Character object
+    """
+
+    def __init__(self):
+        self.accountId = 0 # placeholder
+        self.password = "123" # placeholder
+        self.character = Character()
